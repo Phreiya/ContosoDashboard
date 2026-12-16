@@ -5,6 +5,12 @@
 **Status**: Draft
 **Input**: Stakeholder requirements from `StakeholderDocs/document-upload-and-management-feature.md`
 
+## Clarifications
+
+### Session 2026-12-16
+
+- Q: What should happen when a file cannot pass malware scanning? → A: Reject all uploads unless a local offline scan passes.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Upload and Securely Store a Document (Priority: P1)
@@ -61,6 +67,7 @@ A document owner or authorized project manager edits metadata, replaces a file, 
 ### Edge Cases
 
 - A file exceeds 25 MB or has an unsupported extension or MIME type.
+- A local offline malware scan is unavailable, fails, or does not complete.
 - An upload fails after file storage begins or metadata save fails; no orphaned metadata or reusable incorrect path remains.
 - The document owner, team, project, or uploader is removed or becomes unavailable.
 - A project member attempts to access a document by direct object reference without project membership or sharing permission.
@@ -86,7 +93,7 @@ A document owner or authorized project manager edits metadata, replaces a file, 
 - **FR-002**: The system MUST require a document title and category for every upload and MUST allow optional description, project association, and custom tags.
 - **FR-003**: The system MUST support PDF, Microsoft Word, Excel, PowerPoint, text, JPEG, and PNG files up to 25 MB per file.
 - **FR-004**: The system MUST display upload progress and clear success or error feedback.
-- **FR-005**: The system MUST reject unsupported file types, oversized files, and failed malware scans before permanent storage.
+- **FR-005**: The system MUST reject unsupported file types, oversized files, and any upload for which a local, offline malware scan is unavailable, fails, or does not complete; a file MUST NOT be permanently stored unless that scan passes.
 - **FR-006**: The system MUST automatically record upload date and time, uploader, file size, and file type.
 - **FR-007**: The system MUST store uploaded files outside web-accessible locations and serve access only through authorization checks.
 - **FR-008**: The system MUST prevent unauthorized access by owner, project membership, sharing relationship, role, or direct object reference.
