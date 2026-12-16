@@ -354,3 +354,10 @@ MigrationBackup/
 
 # Ionide (cross platform F# VS Code tools) working folder
 .ionide/
+
+# Document uploads and local training artifacts
+document-storage/*
+!document-storage/.gitkeep
+.DS_Store
+.env*
+*.tmp

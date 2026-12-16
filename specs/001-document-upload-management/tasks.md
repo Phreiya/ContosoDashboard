@@ -17,11 +17,11 @@
 
 **Purpose**: Initialize test/build structure and feature configuration.
 
-- [ ] T001 Create test project structure in `tests/ContosoDashboard.UnitTests/ContosoDashboard.UnitTests.csproj` and `tests/ContosoDashboard.IntegrationTests/ContosoDashboard.IntegrationTests.csproj`.
-- [ ] T002 [P] Add xUnit, EF Core SQLite, and bUnit package references to `ContosoDashboard/ContosoDashboard.csproj`, `tests/ContosoDashboard.UnitTests/ContosoDashboard.UnitTests.csproj`, and `tests/ContosoDashboard.IntegrationTests/ContosoDashboard.IntegrationTests.csproj`.
-- [ ] T003 [P] Add local document storage and scanner configuration sections to `ContosoDashboard/appsettings.json` and `ContosoDashboard/appsettings.Development.json`.
-- [ ] T004 [P] Create the local document storage directory root outside `ContosoDashboard/wwwroot/` and document the runtime path in `ContosoDashboard/README.md` or `README.md`.
-- [ ] T005 [P] Add document feature constants and the 25 MB allowlist configuration type in `ContosoDashboard/Services/DocumentConstants.cs`.
+- [X] T001 Create test project structure in `tests/ContosoDashboard.UnitTests/ContosoDashboard.UnitTests.csproj` and `tests/ContosoDashboard.IntegrationTests/ContosoDashboard.IntegrationTests.csproj`.
+- [X] T002 [P] Add xUnit, EF Core SQLite, and bUnit package references to `ContosoDashboard/ContosoDashboard.csproj`, `tests/ContosoDashboard.UnitTests/ContosoDashboard.UnitTests.csproj`, and `tests/ContosoDashboard.IntegrationTests/ContosoDashboard.IntegrationTests.csproj`.
+- [X] T003 [P] Add local document storage and scanner configuration sections to `ContosoDashboard/appsettings.json` and `ContosoDashboard/appsettings.Development.json`.
+- [X] T004 [P] Create the local document storage directory root outside `ContosoDashboard/wwwroot/` and document the runtime path in `ContosoDashboard/README.md` or `README.md`.
+- [X] T005 [P] Add document feature constants and the 25 MB allowlist configuration type in `ContosoDashboard/Services/DocumentConstants.cs`.
 
 ---
 
@@ -31,17 +31,17 @@
 
 **CRITICAL**: No user-story implementation begins until this phase is complete.
 
-- [ ] T006 Create `Document`, `DocumentShare`, `DocumentTag`, and `DocumentActivity` entities with all required keys, navigations, validation attributes, and exact constraints from `data-model.md` in `ContosoDashboard/Models/Document.cs`, `ContosoDashboard/Models/DocumentShare.cs`, `ContosoDashboard/Models/DocumentTag.cs`, and `ContosoDashboard/Models/DocumentActivity.cs`; cite `data-model.md` `Document.Title`, `Document.Description`, `Document.Category`, `Document.UploaderUserId`, `Document.ProjectId`, `Document.TaskId`, `Document.StoragePath`, `Document.OriginalFileName`, `Document.FileSizeBytes`, `Document.FileType`, `Document.UploadDateUtc`, `Document.UpdatedDateUtc`, `DocumentShare.DocumentShareId`, `DocumentShare.DocumentId`, `DocumentShare.RecipientUserId`, `DocumentShare.TeamKey`, `DocumentShare.SharedByUserId`, `DocumentShare.SharedAtUtc`, `DocumentTag.DocumentTagId`, `DocumentTag.DocumentId`, `DocumentTag.Tag`, `DocumentActivity.DocumentActivityId`, `DocumentActivity.DocumentId`, `DocumentActivity.ActorUserId`, `DocumentActivity.Action`, `DocumentActivity.OccurredAtUtc`, and `DocumentActivity.Details`.
-- [ ] T007 [P] Add `Document`, `DocumentShare`, `DocumentTag`, and `DocumentActivity` DbSets and configure relationships, constrained delete behavior, indexes, and required mutual-exclusion validation hooks in `ContosoDashboard/Data/ApplicationDbContext.cs`.
-- [ ] T008 [P] Add navigation collections for documents to existing project, task, and user models in `ContosoDashboard/Models/Project.cs`, `ContosoDashboard/Models/TaskItem.cs`, and `ContosoDashboard/Models/User.cs`.
-- [ ] T009 [P] Define document upload, update, replacement, list, search, share, report, result, and stream DTO contracts in `ContosoDashboard/Services/DocumentServiceContracts.cs`.
-- [ ] T010 [P] Define `IFileStorageService` and implement GUID-based, outside-`wwwroot` local storage operations in `ContosoDashboard/Services/IFileStorageService.cs` and `ContosoDashboard/Services/LocalFileStorageService.cs`.
-- [ ] T011 [P] Define `ILocalMalwareScanner` and implement an explicit-clean local scanner testable through DI in `ContosoDashboard/Services/ILocalMalwareScanner.cs` and `ContosoDashboard/Services/LocalMalwareScanner.cs`.
-- [ ] T012 Define `IDocumentService` from `contracts/document-service.md`, including authorized list/search/get/upload/update/replace/delete/share/download/preview/report operations, in `ContosoDashboard/Services/IDocumentService.cs`.
-- [ ] T013 Implement service-level current-user, owner, project-member, project-manager, sharing, role, and missing-object authorization helpers in `ContosoDashboard/Services/DocumentAuthorization.cs`.
-- [ ] T014 Register document, storage, scanner, notification, and HTTP services and configuration options in `ContosoDashboard/Program.cs`.
-- [ ] T015 [P] Add reusable unit-test database factory and fixture seed data in `tests/ContosoDashboard.UnitTests/TestDbContextFactory.cs` and `tests/ContosoDashboard.IntegrationTests/Fixture.cs`.
-- [ ] T016 [P] Add denied and missing-object document contract test doubles and scanner/storage test doubles in `tests/ContosoDashboard.UnitTests/DocumentTestDoubles.cs`.
+- [X] T006 Create `Document`, `DocumentShare`, `DocumentTag`, and `DocumentActivity` entities with all required keys, navigations, validation attributes, and exact constraints from `data-model.md` in `ContosoDashboard/Models/Document.cs`, `ContosoDashboard/Models/DocumentShare.cs`, `ContosoDashboard/Models/DocumentTag.cs`, and `ContosoDashboard/Models/DocumentActivity.cs`; cite `data-model.md` `Document.Title`, `Document.Description`, `Document.Category`, `Document.UploaderUserId`, `Document.ProjectId`, `Document.TaskId`, `Document.StoragePath`, `Document.OriginalFileName`, `Document.FileSizeBytes`, `Document.FileType`, `Document.UploadDateUtc`, `Document.UpdatedDateUtc`, `DocumentShare.DocumentShareId`, `DocumentShare.DocumentId`, `DocumentShare.RecipientUserId`, `DocumentShare.TeamKey`, `DocumentShare.SharedByUserId`, `DocumentShare.SharedAtUtc`, `DocumentTag.DocumentTagId`, `DocumentTag.DocumentId`, `DocumentTag.Tag`, `DocumentActivity.DocumentActivityId`, `DocumentActivity.DocumentId`, `DocumentActivity.ActorUserId`, `DocumentActivity.Action`, `DocumentActivity.OccurredAtUtc`, and `DocumentActivity.Details`.
+- [X] T007 [P] Add `Document`, `DocumentShare`, `DocumentTag`, and `DocumentActivity` DbSets and configure relationships, constrained delete behavior, indexes, and required mutual-exclusion validation hooks in `ContosoDashboard/Data/ApplicationDbContext.cs`.
+- [X] T008 [P] Add navigation collections for documents to existing project, task, and user models in `ContosoDashboard/Models/Project.cs`, `ContosoDashboard/Models/TaskItem.cs`, and `ContosoDashboard/Models/User.cs`.
+- [X] T009 [P] Define document upload, update, replacement, list, search, share, report, result, and stream DTO contracts in `ContosoDashboard/Services/DocumentServiceContracts.cs`.
+- [X] T010 [P] Define `IFileStorageService` and implement GUID-based, outside-`wwwroot` local storage operations in `ContosoDashboard/Services/IFileStorageService.cs` and `ContosoDashboard/Services/LocalFileStorageService.cs`.
+- [X] T011 [P] Define `ILocalMalwareScanner` and implement an explicit-clean local scanner testable through DI in `ContosoDashboard/Services/ILocalMalwareScanner.cs` and `ContosoDashboard/Services/LocalMalwareScanner.cs`.
+- [X] T012 Define `IDocumentService` from `contracts/document-service.md`, including authorized list/search/get/upload/update/replace/delete/share/download/preview/report operations, in `ContosoDashboard/Services/IDocumentService.cs`.
+- [X] T013 Implement service-level current-user, owner, project-member, project-manager, sharing, role, and missing-object authorization helpers in `ContosoDashboard/Services/DocumentAuthorization.cs`.
+- [X] T014 Register document, storage, scanner, notification, and HTTP services and configuration options in `ContosoDashboard/Program.cs`.
+- [X] T015 [P] Add reusable unit-test database factory and fixture seed data in `tests/ContosoDashboard.UnitTests/TestDbContextFactory.cs` and `tests/ContosoDashboard.IntegrationTests/Fixture.cs`.
+- [X] T016 [P] Add denied and missing-object document contract test doubles and scanner/storage test doubles in `tests/ContosoDashboard.UnitTests/DocumentTestDoubles.cs`.
 
 **Checkpoint**: Database mappings, service contracts, storage/scanner abstractions, and authorization infrastructure are ready for independent user-story work.
 
@@ -55,21 +55,21 @@
 
 ### Tests for User Story 1
 
-- [ ] T017 [P] [US1] Add upload success and batch partial-rejection tests in `tests/ContosoDashboard.UnitTests/DocumentUploadTests.cs`.
-- [ ] T018 [P] [US1] Add unsupported/MIME-mismatched/oversized and title-category validation tests in `tests/ContosoDashboard.UnitTests/DocumentUploadValidationTests.cs`.
-- [ ] T019 [P] [US1] Add unavailable, failed, timed-out, and invalid malware-result tests in `tests/ContosoDashboard.UnitTests/DocumentScannerFailClosedTests.cs`.
-- [ ] T020 [P] [US1] Add storage and metadata rollback tests in `tests/ContosoDashboard.UnitTests/DocumentUploadRollbackTests.cs`.
-- [ ] T021 [P] [US1] Add end-to-end upload and failure-state bUnit tests in `tests/ContosoDashboard.IntegrationTests/DocumentsUploadPageTests.cs`.
+- [X] T017 [P] [US1] Add upload success and batch partial-rejection tests in `tests/ContosoDashboard.UnitTests/DocumentUploadTests.cs`.
+- [X] T018 [P] [US1] Add unsupported/MIME-mismatched/oversized and title-category validation tests in `tests/ContosoDashboard.UnitTests/DocumentUploadValidationTests.cs`.
+- [X] T019 [P] [US1] Add unavailable, failed, timed-out, and invalid malware-result tests in `tests/ContosoDashboard.UnitTests/DocumentScannerFailClosedTests.cs`.
+- [X] T020 [P] [US1] Add storage and metadata rollback tests in `tests/ContosoDashboard.UnitTests/DocumentUploadRollbackTests.cs`.
+- [X] T021 [P] [US1] Add end-to-end upload and failure-state bUnit tests in `tests/ContosoDashboard.IntegrationTests/DocumentsUploadPageTests.cs`.
 
 ### Implementation for User Story 1
 
-- [ ] T022 [US1] Implement bounded temporary-copy validation, explicit clean scan, GUID storage, metadata save, activity logging, rollback, and per-file batch results in `ContosoDashboard/Services/DocumentService.cs`; enforce `data-model.md` `Document.Title`, `Document.Description`, `Document.Category`, `Document.FileSizeBytes`, `Document.FileType`, `Document.StoragePath`, `Document.OriginalFileName`, `Document.UploadDateUtc`, and `Document.UpdatedDateUtc`.
-- [ ] T023 [P] [US1] Implement upload allowlist/MIME consistency, title/category, 25 MB, and fail-closed scan checks in `ContosoDashboard/Services/DocumentUploadValidator.cs`.
-- [ ] T024 [P] [US1] Create the authorized batch upload page with `InputFile`, progress, success, and clear per-file error states in `ContosoDashboard/Pages/Documents.razor`.
-- [ ] T025 [P] [US1] Add reusable document metadata/tag input components in `ContosoDashboard/Shared/DocumentUploadForm.razor` and `ContosoDashboard/Shared/DocumentTagEditor.razor`.
-- [ ] T026 [US1] Persist normalized tags and prevent duplicate document/tag pairs in `ContosoDashboard/Services/DocumentService.cs`, referencing `data-model.md` `DocumentTag.Tag`.
-- [ ] T027 [US1] Add upload and notification activity records through the existing notification service in `ContosoDashboard/Services/DocumentService.cs`, referencing `data-model.md` `DocumentActivity.Action`.
-- [ ] T028 [US1] Add the Documents page route and upload service to application navigation in `ContosoDashboard/Shared/NavMenu.razor`.
+- [X] T022 [US1] Implement bounded temporary-copy validation, explicit clean scan, GUID storage, metadata save, activity logging, rollback, and per-file batch results in `ContosoDashboard/Services/DocumentService.cs`; enforce `data-model.md` `Document.Title`, `Document.Description`, `Document.Category`, `Document.FileSizeBytes`, `Document.FileType`, `Document.StoragePath`, `Document.OriginalFileName`, `Document.UploadDateUtc`, and `Document.UpdatedDateUtc`.
+- [X] T023 [P] [US1] Implement upload allowlist/MIME consistency, title/category, 25 MB, and fail-closed scan checks in `ContosoDashboard/Services/DocumentUploadValidator.cs`.
+- [X] T024 [P] [US1] Create the authorized batch upload page with `InputFile`, progress, success, and clear per-file error states in `ContosoDashboard/Pages/Documents.razor`.
+- [X] T025 [P] [US1] Add reusable document metadata/tag input components in `ContosoDashboard/Shared/DocumentUploadForm.razor` and `ContosoDashboard/Shared/DocumentTagEditor.razor`.
+- [X] T026 [US1] Persist normalized tags and prevent duplicate document/tag pairs in `ContosoDashboard/Services/DocumentService.cs`, referencing `data-model.md` `DocumentTag.Tag`.
+- [X] T027 [US1] Add upload and notification activity records through the existing notification service in `ContosoDashboard/Services/DocumentService.cs`, referencing `data-model.md` `DocumentActivity.Action`.
+- [X] T028 [US1] Add the Documents page route and upload service to application navigation in `ContosoDashboard/Shared/NavMenu.razor`.
 
 **Checkpoint**: User Story 1 supports independently testable secure batch upload and rollback.
 

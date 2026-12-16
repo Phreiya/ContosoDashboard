@@ -391,6 +391,10 @@ This is a **training application**, not production code. Known limitations inclu
 
 These limitations are **intentional** for training purposes to keep the application simple and self-contained. Production applications must address all of these security concerns.
 
+## Document Upload Storage
+
+The document feature stores uploaded files outside `wwwroot` under `document-storage/` at the repository root. The runtime path is configurable through `DocumentStorage:RootPath` in `appsettings.json`. File metadata is stored in SQLite, and every document is served only through an authorized application service. The configured local malware scanner is fail-closed: unavailable, failed, timed-out, infected, or invalid scan results reject the upload.
+
 ## Code Quality Features
 
 The application demonstrates good coding practices:

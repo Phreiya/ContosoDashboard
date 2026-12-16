@@ -1,0 +1,14 @@
+<div class="mb-3">
+    <label class="form-label" for="documentTags">Tags (comma separated)</label>
+    <input id="documentTags" class="form-control" value="@TagsText" @oninput="OnTagsChanged" />
+</div>
+@code {
+    [Parameter] public string TagsText { get; set; } = string.Empty;
+    [Parameter] public EventCallback<string> TagsTextChanged { get; set; }
+
+    private async Task OnTagsChanged(ChangeEventArgs args)
+    {
+        TagsText = args.Value?.ToString() ?? string.Empty;
+        await TagsTextChanged.InvokeAsync(TagsText);
+    }
+}

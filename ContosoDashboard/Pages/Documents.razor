@@ -1,0 +1,111 @@
+@page "/documents"
+@using ContosoDashboard.Data
+@using ContosoDashboard.Models
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Components.Authorization
+@using Microsoft.AspNetCore.Components.Forms
+@using System.Security.Claims
+@using Microsoft.EntityFrameworkCore
+@attribute [Authorize]
+@inject IDocumentService DocumentService
+@inject ApplicationDbContext Db
+@inject AuthenticationStateProvider AuthenticationStateProvider
+
+<PageTitle>Documents - ContosoDashboard</PageTitle>
+
+<div class="container-fluid">
+    <h1>Documents</h1>
+    <p class="text-muted">Upload and securely store work documents. Training mock authentication is not production authentication.</p>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <DocumentUploadForm @bind-Title="_title" @bind-Category="_category" @bind-Description="_description" />
+            <DocumentTagEditor @bind-TagsText="_tagsText" />
+            <div class="mb-3">
+                <label class="form-label" for="project">Project (optional)</label>
+                <select id="project" class="form-select" @bind="_projectId">
+                    <option value="">No project</option>
+                    @foreach (var project in _projects)
+                    {
+                        <option value="@project.ProjectId">@project.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="fileInput">One or more supported documents (maximum 25 MB each)</label>
+                <InputFile id="fileInput" class="form-control" OnChange="OnFilesSelected" multiple />
+            </div>
+            <button class="btn btn-primary" disabled="@(_uploading || _selectedFiles.Count == 0)" @onclick="UploadFiles">
+                @(_uploading ? "Uploading..." : "Upload")
+            </button>
+        </div>
+    </div>
+
+    @if (_uploading)
+    {
+        <div class="progress mb-3" role="progressbar" aria-label="Upload progress">
+            <div class="progress-bar" style="width:@(_progress)%">@_progress%</div>
+        </div>
+    }
+    @foreach (var result in _results)
+    {
+        <div class="alert @(result.Success ? "alert-success" : "alert-danger")">@result.Message</div>
+    }
+</div>
+
+@code {
+    private IReadOnlyList<Project> _projects = Array.Empty<Project>();
+    private readonly List<IBrowserFile> _selectedFiles = new();
+    private readonly List<DocumentUploadResult> _results = new();
+    private string _title = string.Empty;
+    private string _category = string.Empty;
+    private string? _description;
+    private string _tagsText = string.Empty;
+    private string _projectId = string.Empty;
+    private bool _uploading;
+    private int _progress;
+    private int _currentUserId;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        int.TryParse(authState.User.FindFirstValue(ClaimTypes.NameIdentifier), out _currentUserId);
+        _projects = await Db.Projects.OrderBy(p => p.Name).ToListAsync();
+    }
+
+    private void OnFilesSelected(InputFileChangeEventArgs e)
+    {
+        _selectedFiles.Clear();
+        _selectedFiles.AddRange(e.GetMultipleFiles(20));
+        _results.Clear();
+    }
+
+    private async Task UploadFiles()
+    {
+        _uploading = true;
+        _results.Clear();
+        for (var i = 0; i < _selectedFiles.Count; i++)
+        {
+            var file = _selectedFiles[i];
+            await using var stream = file.OpenReadStream(DocumentConstants.MaxFileSizeBytes);
+            var result = await DocumentService.UploadAsync(_currentUserId, new DocumentUploadRequest
+            {
+                Title = _title,
+                Description = _description,
+                Category = _category,
+                ProjectId = int.TryParse(_projectId, out var projectId) ? projectId : null,
+                Tags = _tagsText.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries),
+                FileName = file.Name,
+                ContentType = file.ContentType,
+                Size = file.Size,
+                Stream = stream
+            });
+            _results.Add(result with { Message = $"{file.Name}: {result.Message}" });
+            _progress = (i + 1) * 100 / _selectedFiles.Count;
+            StateHasChanged();
+        }
+        _uploading = false;
+        _selectedFiles.Clear();
+        StateHasChanged();
+    }
+}
